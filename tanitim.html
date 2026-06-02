@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandroid 1.0 tasarîm test surumu - Nazmi Efe Studios</title>
+    <link rel="stylesheet" href="vitrin_tasarim.css">
+</head>
+<body>
+
+    <div class="arka-plan-efekt"></div>
+
+    <div class="vitrin-konteyner">
+        
+        <div class="ozellikler-paneli">
+            <h1>PANDROID 1.0tts demo</h1>
+            <p class="slogan">Geleceğin Teknolojisi, Klasik Dokunuşla Buluştu.</p>
+            
+            <div class="ozellik-kutu">
+                <h3>🔋 Akıllı Donanım Takibi</h3>
+                <p>Gerçek zamanlı pil seviyesi algılama ve nostaljik şarj animasyonu.</p>
+            </div>
+
+            <div class="ozellik-kutu">
+                <h3>🔍 Bebetarayıcı Entegrasyonu</h3>
+                <p>Ekranın merkezinde, yanıp sönen klasik imleciyle her an aramaya hazır.</p>
+            </div>
+
+            <div class="ozellik-kutu">
+                <h3>🛠️ Geliştirici</h3>
+                <p>Nazmi Efe Studios - Baş Yapımcı ve Tek Kurucu</p>
+            </div>
+          
+          <div class="ozellik-kutu">
+                <h3>ilk test sûrûmû 765G54TR32</h3>
+                <p>bu daha test sürümü,sadece görsel test,ondan o arama yeri daha eklenmedi,uygulamalar yoktur,butonlar çalîşmaz.</p>
+            </div>
+        </div>
+
+        <div class="telefon-alani">
+            <div class="eski-telefon-kasasi">
+                <div class="hoparlor"></div>
+                
+                <iframe src="pandroid10isletimsistemi.html" class="telefon-ekrani"></iframe>
+                
+                <div class="ana-ekran-butonu"></div>
+                <div class="alttelefonmarkaismi"></div>
+            </div>
+        </div>
+
+    </div>
+<div id="sunucu-hatasi" class="hata-ekran-merkez" style="display: none;">
+    <div class="hata-icerik">
+        <div class="hata-logosu">⚠️</div>
+        <h2>Sunucuya Bağlanılamadı!</h2>
+        <p>Sunucu karıştı, lütfen 2 saat sonra tekrar girin.</p>
+        <div class="ziyaretci-sayisi">Toplam İstek: <span id="hata-sayac">0</span>/15</div>
+    </div>
+</div>
+<script>
+    // Tarayıcı hafızasından mevcut giriş sayısını al, yoksa 0 yap
+    let girisSayisi = localStorage.getItem('pandroid_giris_sayisi');
+    
+    if (girisSayisi === null) {
+        girisSayisi = 0;
+    } else {
+        girisSayisi = parseInt(girisSayisi);
+    }
+
+    // Siteye her girildiğinde veya yenilendiğinde sayacı 1 artır
+    girisSayisi++;
+    localStorage.setItem('pandroid_giris_sayisi', girisSayisi);
+
+    // KONTROL: Eğer 15 kişi (veya 15 kere) siteye bakıldıysa sistemi çökert!
+    if (girisSayisi >= 500) {
+        // Ana siteyi ve telefon kasasını tamamen gizle
+        const vitrin = document.querySelector('.vitrin-konteyner');
+        if (vitrin) vitrin.style.display = 'none';
+        
+        // Sayaç değerini hata ekranına yaz ve hata ekranını göster
+        document.getElementById('hata-sayac').innerText = girisSayisi;
+        document.getElementById('sunucu-hatasi').style.display = 'flex';
+    }
+</script>
+<!-- İnternet Yok Hatası (Başlangıçta gizli) -->
+<div id="internet-hatasi" class="hata-ekran-merkez" style="display: none;">
+    <div class="hata-icerik" style="border-color: #ffcc00;"> <!-- İnternet uyarısı için sarı/turuncu çerçeve -->
+        <div class="hata-logosu">🌐⚠️</div>
+        <h2>Sunucu Hatası: 87</h2>
+        <p>Not: Lütfen internetinizi açınız.</p>
+    </div>
+</div>
+<script>
+    // 1. İNTERNET KONTROLÜ (Hata: 87)
+    // Eğer internet yokken açılırsa direkt bu blok çalışır
+    if (!navigator.onLine) {
+        // Ana vitrini gizle
+        const vitrin = document.querySelector('.vitrin-konteyner');
+        if (vitrin) vitrin.style.display = 'none';
+        
+        // İnternet hatasını göster
+        document.getElementById('internet-hatasi').style.display = 'flex';
+    } else {
+        
+        // 2. SAYFA GİRİŞ SAYACI KONTROLÜ (İnternet varsa burası çalışır)
+        let girisSayisi = localStorage.getItem('pandroid_giris_sayisi');
+        
+        if (girisSayisi === null) {
+            girisSayisi = 0;
+        } else {
+            girisSayisi = parseInt(girisSayisi);
+        }
+
+        girisSayisi++;
+        localStorage.setItem('pandroid_giris_sayisi', girisSayisi);
+
+        // Eğer 15 kere bakıldıysa sistemi çökert
+        if (girisSayisi >= 600) {
+            const vitrin = document.querySelector('.vitrin-konteyner');
+            if (vitrin) vitrin.style.display = 'none';
+            
+            document.getElementById('hata-sayac').innerText = girisSayisi;
+            document.getElementById('sunucu-hatasi').style.display = 'flex';
+        }
+    }
+</script>
+
+</body>
+</html>

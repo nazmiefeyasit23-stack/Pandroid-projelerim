@@ -1,0 +1,275 @@
+/* Genel Stil Tanımlamaları */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #0d0d0d;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Şık Tanıtım Konteyneri */
+.vitrin-konteyner {
+    display: flex;
+    width: 85%;
+    max-width: 1200px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    z-index: 2;
+}
+
+/* Sol Panel Yazı Alanları */
+.ozellikler-paneli {
+    flex: 1;
+}
+
+.ozellikler-paneli h1 {
+    font-size: 50px;
+    letter-spacing: 5px;
+    color: #00ffcc;
+    text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+    margin-bottom: 10px;
+}
+
+.slogan {
+    font-size: 18px;
+    color: #888;
+    margin-bottom: 40px;
+}
+
+.ozellik-kutu {
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 4px solid #00ffcc;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 0 10px 10px 0;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.ozellik-kutu h3 {
+    margin: 0 0 5px 0;
+    font-size: 18px;
+}
+
+.ozellik-kutu p {
+    margin: 0;
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* Sağ Taraf: Efsanevi Telefon Kasası Tasarımı */
+.telefon-alani {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* HTC Dream Tarzı Nostaljik Kırmızı Kasa */
+.eski-telefon-kasasi {
+    width: 380px;
+    height: 760px;
+    background: #8a1f2d; /* Orijinal bordo-kırmızı renk */
+    border: 4px solid #6d1521;
+    border-radius: 40px;
+    box-shadow: 0px 15px 35px rgba(0,0,0,0.7), inset 0 3px 6px rgba(255,255,255,0.2);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    box-sizing: border-box;
+}
+
+/* Üstteki Ahize Delikleri */
+.hoparlor {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 15px;
+}
+.hoparlor::before {
+    content: '';
+    width: 35px;
+    height: 6px;
+    background: #222;
+    border-radius: 3px;
+    box-shadow: inset 0 1px 3px #000;
+}
+
+/* Telefonun İçindeki Canlı Ekran */
+.telefon-ekrani {
+    width: 340px;
+    height: 520px; /* Ekran boyutunu kasaya göre eşitledi */
+    border: 3px solid #1a1a1a;
+    background: #000;
+    border-radius: 4px;
+}
+
+/* ALT FİZİKSEL TUŞ TAKIMI ALANI */
+.alt-donanim-alani {
+    width: 100%;
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* MENU Bölümü */
+.menu-yazisi {
+    font-size: 11px;
+    font-weight: bold;
+    color: #e0a3ad;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    border-left: 2px solid #5a121c;
+    border-right: 2px solid #5a121c;
+    padding: 0 10px;
+}
+
+/* Ev ve Geri Tuşlarının Olduğu Satır */
+.tus-satiri-ust {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.fiziksel-tus {
+    background: transparent;
+    border: none;
+    color: #f0f0f0;
+    font-size: 22px;
+    cursor: pointer;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+}
+
+/* Ortadaki Büyük Siyah Navigasyon Paneli */
+.orta-kontrol-paneli {
+    width: 160px;
+    height: 55px;
+    background: #222;
+    border-radius: 30px;
+    border: 2px solid #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 2px 5px #000;
+}
+
+/* Ortadaki Seçim Yuvarlağı (Bordo Buton) */
+.orta-secim-butonu {
+    width: 70px;
+    height: 28px;
+    background: #8a1f2d;
+    border-radius: 15px;
+    border: 1px solid #5a121c;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.3);
+}
+
+/* En Alttaki Yeşil ve Kırmızı Arama Tuşları */
+.tus-satiri-alt {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 15px;
+    box-sizing: border-box;
+    margin-top: -10px;
+}
+
+.arama-tusu { font-color: #00ff66; font-size: 20px; background: none; border: none; cursor: pointer; }
+.kapatma-tusu { font-color: #ff3344; font-size: 20px; background: none; border: none; cursor: pointer; }
+
+/* Telefon Donanım Detayları */
+.hoparlor {
+    width: 60px;
+    height: 8px;
+    background: #111;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.ana-ekran-butonu {
+    width: 50px;
+    height: 50px;
+    background: #333;
+    border: 2px solid #555;
+    border-radius: 50%;
+    margin-top: 15px;
+    cursor: pointer;
+    box-shadow: inset 0 0 5px #000;
+}
+
+/* Telefonun İçindeki Canlı Ekran (iframe) */
+.telefon-ekrani {
+    width: 330px;
+    height: 580px;
+    border: none;
+    background: #000;
+    border-radius: 10px;
+}
+/* Ekranı Tamamen Kaplayan Hata Alanı */
+.hata-ekran-merkez {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #0a0a0a;
+    z-index: 9999; /* Her şeyin en üstünde görünsün */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: sans-serif;
+}
+
+/* Nostaljik Hata Kutusu */
+.hata-icerik {
+    background: #1a1a1a;
+    border: 3px double #ff3344; /* Kırmızı uyarı çerçevesi */
+    padding: 40px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 51, 68, 0.3);
+    max-width: 400px;
+    width: 80%;
+}
+
+.hata-logosu {
+    font-size: 60px;
+    margin-bottom: 15px;
+    animation: uyariParla 1s infinite alternate;
+}
+
+.hata-icerik h2 {
+    color: #ff3344;
+    margin: 0 0 10px 0;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.hata-icerik p {
+    color: #bbb;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.ziyaretci-sayisi {
+    font-size: 12px;
+    color: #555;
+    border-top: 1px dashed #333;
+    padding-top: 10px;
+}
+
+/* Uyarı logosunun hafifçe parlayıp sönmesi için */
+@keyframes uyariParla {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}

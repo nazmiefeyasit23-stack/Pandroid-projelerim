@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pandroid 1.0</title>
+  <style>
+    /* 1. Kilit Ekranı Ana Yapısı */
+    #kilit-ekrani {
+        background-image: url('arka_plan.jpg');
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        color: white;
+        font-family: sans-serif;
+    }
+
+    /* 2. Üst Bar: Saat ve Şarj */
+    .ust-bar {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+    }
+
+    /* 3. Orta Büyük Saat */
+    .orta-saat {
+        font-size: 72px;
+        font-weight: bold;
+        margin-top: 15vh; /* Ekranın üstten yüzde 15'lik kısmına koyduk */
+    }
+.kaydirma-cubugu {
+    margin-top: auto; /* Otomatik olarak ekranın altına yaslar */
+    width: 80%;
+    height: 40px;
+    background: #333;
+    border: 2px solid #555;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+}
+
+.kaydirici {
+    width: 50px;
+    height: 32px;
+    background: #888;
+    border: 1px solid #aaa;
+}
+  /* Ana Ekran Genel Sayfa Düzeni */
+.ana-ekran-tasarim {
+    background-image: url('images (3).jpeg'); /* Kilit ekranıyla aynı veya farklı resim */
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    color: white;
+    font-family: sans-serif;
+    box-sizing: border-box;
+}
+
+/* Eski Dikdörtgen Arama Kutusu */
+.arama-kutusu {
+    width: 90%;
+    height: 45px;
+    background: #333;
+    border: 2px solid #555;
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.arama-yazisi {
+    font-size: 16px;
+    color: #ccc;
+}
+
+/* Yanıp Sönen Simge Animasyonu (_) */
+.imlec {
+    font-weight: bold;
+    color: #fff;
+    animation: yanipSon 0.8s infinite;
+}
+
+@keyframes yanipSon {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.arama-buyutec {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* Ekranın En Altındaki Bar */
+.alt-menu-bar {
+    margin-top: auto; /* En alta yaslar */
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    padding-bottom: 10px;
+}
+
+/* Nostaljik Eski Tip Kutulu Butonlar */
+.eski-buton {
+    width: 50px;
+    height: 50px;
+    background: #444;
+    border: 2px solid #666;
+    box-shadow: inset 1px 1px 0px #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.eski-buton:active {
+    background: #222;
+}
+
+/* Üst üste üç çizgi logosu */
+.uc-cizgi-kutu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 24px;
+}
+
+.cizgi {
+    width: 100%;
+    height: 3px;
+    background-color: #bbb;
+}
+
+/* Belirsiz Logo Tasarımı */
+.belirsiz-logo {
+    width: 20px;
+    height: 20px;
+    border: 2px dashed #888; /* Belirsiz hissi vermesi için kesikli çizgi */
+    border-radius: 50%;
+}
+
+/* Altında ??? yazan grup düzeni */
+.belirsiz-buton-grup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.buton-alti-yazi {
+    font-size: 12px;
+    color: #aaa;
+}
+</style>
+</head>
+<body>
+    <div id="kilit-ekrani" style="background-image: url('images (3).jpeg'); background-size: cover; background-position: center; color: #fff; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 20px;">
+      
+<!-- Üst Bar: Sol Saat, Sağ Şarj -->
+<div class="ust-bar">
+    <div id="ust-saat">00:00</div>
+    <div id="sarj-gosterge">%--</div>
+</div>
+
+
+<!-- Orta Büyük Saat -->
+<div id="orta-saat" style="font-size: 90px; font-weight: bold;">
+    00:00
+</div>
+<div id="orjinal-cubuk" class="kaydirma-cubugu">
+    <div id="orjinal-kare" class="kaydirici"></div>
+</div>
+
+
+
+    </div>
+  <script>
+    // 1. SAATİ GERÇEK ZAMANLI TAKİP EDEN FONKSİYON
+function saatiGuncelle() {
+    const simdi = new Date();
+    const saat = String(simdi.getHours()).padStart(2, '0');
+    const dakika = String(simdi.getMinutes()).padStart(2, '0');
+    const zamanString = saat + ":" + dakika;
+
+    // Kilit ekranındaki saatler (varsa)
+    if(document.getElementById('ust-saat')) document.getElementById('ust-saat').innerText = zamanString;
+    if(document.getElementById('orta-saat')) document.getElementById('orta-saat').innerText = zamanString;
+    
+    // ANA EKRANDAKİ YENİ SAAT
+    if(document.getElementById('ana-ust-saat')) {
+        document.getElementById('ana-ust-saat').innerText = zamanString;
+    }
+}
+
+// Sayfa ilk açıldığında saati hemen göster ve her saniye yenile
+saatiGuncelle();
+setInterval(saatiGuncelle, 1000);
+
+
+// 2. PİLİ GERÇEK ZAMANLI TAKİP EDEN FONKSİYON
+navigator.getBattery().then(function(battery) {
+    function sarjGuncelle() {
+        const seviye = Math.round(battery.level * 100);
+        // Eski telefonlardaki şarj oluyor (⚡) simgesi detayı
+        const sarjDurumu = battery.charging ? ' ⚡' : '';
+        const tamSarjYazisi = '%' + seviye + sarjDurumu;
+        
+        // Kilit ekranındaki şarj göstergesi
+        if(document.getElementById('sarj-gosterge')) {
+            document.getElementById('sarj-gosterge').innerText = tamSarjYazisi;
+        }
+        
+        // ANA EKRANDAKİ YENİ ŞARJ GÖSTERGESİ
+        if(document.getElementById('ana-sarj-gosterge')) {
+            document.getElementById('ana-sarj-gosterge').innerText = tamSarjYazisi;
+        }
+    }
+    
+    // Şarj durumu veya yüzdesi her değiştiğinde tetikle
+    battery.addEventListener('levelchange', sarjGuncelle);
+    battery.addEventListener('chargingchange', sarjGuncelle);
+    
+    // İlk açılışta pilleri eşitle
+    sarjGuncelle();
+});
+</script>
+ <script>
+    const kare = document.getElementById('orjinal-kare');
+    const cubuk = document.getElementById('orjinal-cubuk');
+
+    // Hem dokunma hem fare için ortak hareket fonksiyonu
+    function hareketiBaslat(e) {
+        e.preventDefault();
+        
+        // İlk dokunulan/tıklanan yerin X koordinatını al
+        const sayfaX = e.touches ? e.touches[0].clientX : e.clientX;
+        const maxKayma = cubuk.clientWidth - kare.clientWidth - 8; 
+
+        function hareketEttir(e) {
+            const güncelX = e.touches ? e.touches[0].clientX : e.clientX;
+            let yeniX = güncelX - cubuk.getBoundingClientRect().left - (kare.clientWidth / 2);
+            
+            if (yeniX < 0) yeniX = 0;
+            if (yeniX > maxKayma) yeniX = maxKayma;
+            
+            kare.style.transform = `translateX(${yeniX}px)`;
+
+            // Sona ulaştığında kilidi aç
+            if (yeniX >= maxKayma - 5) {
+                document.getElementById('kilit-ekrani').style.display = 'none';
+                hareketiBitir();
+            }
+        }
+
+        function hareketiBitir() {
+            document.removeEventListener('mousemove', hareketEttir);
+            document.removeEventListener('mouseup', hareketiBitir);
+            document.removeEventListener('touchmove', hareketEttir);
+            document.removeEventListener('touchend', hareketiBitir);
+            
+            // Sona gelmediyse başa fırlat
+            if (kare.style.transform !== `translateX(${maxKayma}px)`) {
+                kare.style.transform = 'translateX(0px)';
+            }
+        }
+
+        document.addEventListener('mousemove', hareketEttir);
+        document.addEventListener('mouseup', hareketiBitir);
+        document.addEventListener('touchmove', hareketEttir, { passive: false });
+        document.addEventListener('touchend', hareketiBitir);
+    }
+
+    // Olayları kareye bağla
+    kare.addEventListener('mousedown', hareketiBaslat);
+    kare.addEventListener('touchstart', hareketiBaslat, { passive: false });
+
+    // Yumuşak geri dönme animasyonu
+    kare.style.transition = 'transform 0.1s ease';
+
+    // ŞARJ VE SAAT KODLARIN BURADAN AŞAĞIYA AYNEN DEVAM ETSİN...
+</script>
+  <div id="ana-ekran" class="ana-ekran-tasarim">
+    
+    <div class="ust-bar">
+    <div id="ust-saat">00:00</div>
+    <div id="sarj-gosterge">%--</div>
+</div>
+
+    <div class="arama-kutusu">
+        <span class="arama-yazisi">bebetarayıcı'da arayın<span class="imlec">_</span></span>
+        <img src="images (4).jpeg" alt="Ara" class="arama-buyutec">
+    </div>
+
+    <div class="alt-menu-bar">
+        
+        <button class="eski-buton">
+            <div class="uc-cizgi-kutu">
+                <div class="cizgi"></div>
+                <div class="cizgi"></div>
+                <div class="cizgi"></div>
+            </div>
+        </button>
+
+        <div class="belirsiz-buton-grup">
+            <button class="eski-buton">
+                <div class="belirsiz-logo"></div>
+            </button>
+            <span class="buton-alti-yazi">???</span>
+        </div>
+        <div class="belirsiz-buton-grup">
+            <button class="eski-buton">
+                <div class="belirsiz-logo"></div>
+            </button>
+            <span class="buton-alti-yazi">???</span>
+        </div>  <div class="belirsiz-buton-grup">
+            <button class="eski-buton">
+                <div class="belirsiz-logo"></div>
+            </button>
+            <span class="buton-alti-yazi">???</span>
+        </div>  <div class="belirsiz-buton-grup">
+            <button class="eski-buton">
+                <div class="belirsiz-logo"></div>
+            </button>
+            <span class="buton-alti-yazi">???</span>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
